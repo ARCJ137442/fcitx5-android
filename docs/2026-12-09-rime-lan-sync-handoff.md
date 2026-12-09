@@ -59,8 +59,13 @@ fun calculateVersionCode(abi: String): Int = baseVersionCode * 10 + abiId
 arm64 永远是 `versionCode = 112`，`versionName` 只反映最后一次 git commit。
 连续十几次构建的版本号完全相同，只能靠搜 dex 字符串分辨装的是哪一版。
 
-已有修法未提交：在同步页底部显示 `BUILD_GIT_HASH` 与 `BUILD_TIME`（`BuildConfig`
-里已存在这两个字段，关于页和日志导出已在用）。
+**已修**：同步页底部新增「构建」区块，显示 `BUILD_GIT_HASH` 与 `BUILD_TIME`
+（`BuildConfig` 里已存在这两个字段，关于页和日志导出已在用）。代码在 `0e2de6d`
+里，但**没有打进 r10 的 APK** —— r10 构建于 19:59，这处改动是之后加的。
+
+**因此：r10 及更早的包都只能靠 APK 的 SHA-256 辨认，不能靠版本号或设置页。**
+恢复工作后重新构建的包会带上这个标识，届时验收表可加一条「设置页显示的
+`BUILD_GIT_HASH` 是否与预期一致」。
 
 ## 本次修掉的三处既有缺陷
 
