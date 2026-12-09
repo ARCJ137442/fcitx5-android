@@ -33,6 +33,9 @@ import org.fcitx.fcitx5.android.ui.main.settings.behavior.SymbolSettingsFragment
 import org.fcitx.fcitx5.android.ui.main.settings.global.GlobalConfigFragment
 import org.fcitx.fcitx5.android.ui.main.settings.im.InputMethodConfigFragment
 import org.fcitx.fcitx5.android.ui.main.settings.im.InputMethodListFragment
+import org.fcitx.fcitx5.android.ui.main.settings.rimesync.RimeSyncDetailFragment
+import org.fcitx.fcitx5.android.ui.main.settings.rimesync.RimeSyncDiffFragment
+import org.fcitx.fcitx5.android.ui.main.settings.rimesync.RimeSyncFragment
 import org.fcitx.fcitx5.android.ui.main.settings.theme.ThemeFragment
 import org.fcitx.fcitx5.android.utils.config.ConfigDescriptor
 import org.fcitx.fcitx5.android.utils.parcelable
@@ -82,6 +85,15 @@ sealed class SettingsRoute : Parcelable {
 
     @Serializable
     data object Plugin : SettingsRoute()
+
+    @Serializable
+    data object RimeSync : SettingsRoute()
+
+    @Serializable
+    data class RimeSyncDetail(val path: String) : SettingsRoute()
+
+    @Serializable
+    data class RimeSyncDiff(val path: String) : SettingsRoute()
 
     @Serializable
     data object Advanced : SettingsRoute()
@@ -222,6 +234,13 @@ sealed class SettingsRoute : Parcelable {
             fragment<PluginFragment, Plugin> {
                 label = ctx.getString(R.string.plugins)
             }
+            fragment<RimeSyncFragment, RimeSync> {
+                label = ctx.getString(R.string.rime_sync_title)
+            }
+            fragment<RimeSyncDetailFragment, RimeSyncDetail> {
+                label = ctx.getString(R.string.rime_sync_detail_title)
+            }
+            fragment<RimeSyncDiffFragment, RimeSyncDiff>()
             fragment<AdvancedSettingsFragment, Advanced> {
                 label = ctx.getString(R.string.advanced)
             }

@@ -115,6 +115,11 @@ class MainFragment : PaddingPreferenceFragment() {
                     SettingsRoute.Plugin
                 )
                 addDestinationPreference(
+                    R.string.rime_sync_title,
+                    R.drawable.ic_baseline_sync_24,
+                    SettingsRoute.RimeSync
+                )
+                addDestinationPreference(
                     R.string.advanced,
                     R.drawable.ic_baseline_more_horiz_24,
                     SettingsRoute.Advanced

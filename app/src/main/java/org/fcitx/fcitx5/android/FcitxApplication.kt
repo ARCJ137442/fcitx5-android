@@ -25,6 +25,7 @@ import org.fcitx.fcitx5.android.core.deployRime
 import org.fcitx.fcitx5.android.daemon.FcitxDaemon
 import org.fcitx.fcitx5.android.data.clipboard.ClipboardManager
 import org.fcitx.fcitx5.android.data.prefs.AppPrefs
+import org.fcitx.fcitx5.android.data.rimesync.RimeDropManager
 import org.fcitx.fcitx5.android.data.theme.ThemeManager
 import org.fcitx.fcitx5.android.ui.main.LogActivity
 import org.fcitx.fcitx5.android.utils.AppUtil
@@ -197,6 +198,9 @@ class FcitxApplication : Application() {
             null,
             ContextCompat.RECEIVER_EXPORTED
         )
+        if (!isDirectBootMode) {
+            RimeDropManager.refreshState()
+        }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

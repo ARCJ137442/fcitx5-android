@@ -14,6 +14,26 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- LAN dictionary sync: discovery plus a direct socket to the other device -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- NSD: Wi-Fi based discovery needs an explicit grant from Android 13 -->
+    <uses-permission
+        android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="33" />
+    <!-- Discovery on Android 10..12 is gated behind location; unused from 13 on.
+         FINE must be paired with COARSE: the platform ignores a lone FINE
+         request, so both are declared here. -->
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32" />
+
     <!-- remove intent queries merged from library manifest (namely Android-Image-Cropper) -->
     <queries tools:node="removeAll" />
 
@@ -145,6 +165,29 @@
                 <action android:name="${applicationId}.IPC" />
             </intent-filter>
         </service>
+
+        <!--
+          Lets a writer say "a delivery is waiting". Declared here rather than
+          registered at runtime so the broadcast also revives a dead process.
+
+          Deliberately NOT permission-protected: the receiver cannot write
+          anything, cannot choose a path, and an import runs at most once per
+          requestId over bytes that must match the stamp's sha256 — all inside a
+          directory the user granted through the system picker. A signature
+          permission would rule out the only caller this exists for: Termux.
+
+          Android 8+ does not deliver implicit broadcasts to manifest receivers,
+          so the sender must name the package:
+            am broadcast -p org.fcitx.fcitx5.android \
+              -a org.fcitx.fcitx5.android.action.RIME_DROP_READY
+        -->
+        <receiver
+            android:name=".data.rimesync.RimeDropReadyReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.fcitx.fcitx5.android.action.RIME_DROP_READY" />
+            </intent-filter>
+        </receiver>
 
         <provider
             android:name=".provider.FcitxDataProvider"

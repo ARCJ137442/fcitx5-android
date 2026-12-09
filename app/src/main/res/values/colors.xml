@@ -7,4 +7,11 @@
     <color name="blue_500">#2196F3</color>
     <color name="grey_400">#BDBDBD</color>
     <color name="grey_700">#616161</color>
+
+    <!-- Rime LAN sync: per-device status dots and info panels -->
+    <color name="rime_sync_ok">#43A047</color>
+    <color name="rime_sync_pending">#F9A825</color>
+    <color name="rime_sync_conflict">#E53935</color>
+    <color name="rime_sync_absent">#1E88E5</color>
+    <color name="rime_sync_deleted">#9E9E9E</color>
 </resources>
